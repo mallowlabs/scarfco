@@ -18,7 +18,10 @@ func TestConvertPMD_Basic(t *testing.T) {
   </file>
 </pmd>`)
 
-	r := convertPMD(xml)
+	r, err := convertPMD(xml)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
 
 	if len(r.Files) != 1 {
 		t.Fatalf("expected 1 file, got %d", len(r.Files))
@@ -66,7 +69,10 @@ func TestConvertPMD_Message(t *testing.T) {
   </file>
 </pmd>`)
 
-	r := convertPMD(xml)
+	r, err := convertPMD(xml)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
 
 	if len(r.Files[0].Errors) != 1 {
 		t.Fatalf("expected 1 error")

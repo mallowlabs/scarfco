@@ -25,11 +25,10 @@ jobs:
         uses: golangci/golangci-lint-action@v9
         with:
           version: latest
-          args: --disable errcheck
 
       - name: Test
         run: |
-          go test ./...
+          go test -v ./...
 
       - name: Build
         run: |

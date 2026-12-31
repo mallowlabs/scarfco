@@ -11,7 +11,10 @@ func TestConvertCheckstyle_Basic(t *testing.T) {
   </file>
 </checkstyle>`)
 
-	r := convertCheckstyle(xml)
+	r, err := convertCheckstyle(xml)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
 
 	if len(r.Files) != 1 {
 		t.Fatalf("expected 1 file, got %d", len(r.Files))
@@ -48,7 +51,10 @@ func TestConvertCheckstyle_Severity(t *testing.T) {
   </file>
 </checkstyle>`)
 
-		r := convertCheckstyle(xml)
+		r, err := convertCheckstyle(xml)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
 		got := r.Files[0].Errors[0].Severity
 		if got != tc.want {
 			t.Errorf("severity %q: expected %q, got %q", tc.input, tc.want, got)

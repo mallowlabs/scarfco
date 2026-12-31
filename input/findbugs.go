@@ -12,7 +12,7 @@ func init() {
 	RegisterConverter("BugCollection", convertFindBugs)
 }
 
-func convertFindBugs(content []byte) *output.Result {
+func convertFindBugs(content []byte) (*output.Result, error) {
 	// xdoc format: BugInstance nested inside <file classname="..."> elements
 	type BugInstance struct {
 		Type       string `xml:"type,attr"`
@@ -66,7 +66,9 @@ func convertFindBugs(content []byte) *output.Result {
 	}
 
 	var bc BugCollection
-	xml.Unmarshal(content, &bc)
+	if err := xml.Unmarshal(content, &bc); err != nil {
+		return nil, err
+	}
 
 	srcDir := ""
 	if len(bc.Project.SrcDirs) > 0 {
@@ -89,7 +91,7 @@ func convertFindBugs(content []byte) *output.Result {
 				f.AddError(bi.Type, severityFindBugs(bi.Priority), bi.Message, bi.LineNumber)
 			}
 		}
-		return &result
+		return &result, nil
 	}
 
 	// native format: collect bugs then group by file path to produce one ResultFile per source file
@@ -136,7 +138,7 @@ func convertFindBugs(content []byte) *output.Result {
 		}
 	}
 
-	return &result
+	return &result, nil
 }
 
 func severityFindBugs(priority string) string {

@@ -53,3 +53,14 @@ func TestConvert_UnknownFormat(t *testing.T) {
 		t.Error("expected error for unknown format, got nil")
 	}
 }
+
+func TestConvert_MalformedXML(t *testing.T) {
+	for _, root := range []string{"checkstyle", "pmd", "pmd-cpd", "BugCollection"} {
+		t.Run(root, func(t *testing.T) {
+			_, err := Convert([]byte("<" + root + "><file>"))
+			if err == nil {
+				t.Error("expected error for malformed XML, got nil")
+			}
+		})
+	}
+}

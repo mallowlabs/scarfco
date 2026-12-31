@@ -11,7 +11,7 @@ func init() {
 	RegisterConverter("pmd-cpd", convertCPD)
 }
 
-func convertCPD(content []byte) *output.Result {
+func convertCPD(content []byte) (*output.Result, error) {
 	type File struct {
 		Line int    `xml:"line,attr"`
 		Path string `xml:"path,attr"`
@@ -34,7 +34,9 @@ func convertCPD(content []byte) *output.Result {
 	}
 
 	var cpd PmdCpd
-	xml.Unmarshal(content, &cpd)
+	if err := xml.Unmarshal(content, &cpd); err != nil {
+		return nil, err
+	}
 
 	m := map[string][]ResultFile{}
 
@@ -66,5 +68,5 @@ func convertCPD(content []byte) *output.Result {
 			file.AddError("cpd", "warning", message, rf.File.Line)
 		}
 	}
-	return &result
+	return &result, nil
 }
