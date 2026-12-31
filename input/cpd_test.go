@@ -14,7 +14,10 @@ func TestConvertCPD_Basic(t *testing.T) {
   </duplication>
 </pmd-cpd>`)
 
-	r := convertCPD(xml)
+	r, err := convertCPD(xml)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
 
 	if len(r.Files) != 2 {
 		t.Fatalf("expected 2 files, got %d", len(r.Files))
@@ -48,7 +51,10 @@ func TestConvertCPD_Message(t *testing.T) {
   </duplication>
 </pmd-cpd>`)
 
-	r := convertCPD(xml)
+	r, err := convertCPD(xml)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
 
 	for _, f := range r.Files {
 		msg := f.Errors[0].Message

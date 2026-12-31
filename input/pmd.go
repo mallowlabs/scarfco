@@ -11,7 +11,7 @@ func init() {
 	RegisterConverter("pmd", convertPMD)
 }
 
-func convertPMD(content []byte) *output.Result {
+func convertPMD(content []byte) (*output.Result, error) {
 	type Violation struct {
 		Beginline int    `xml:"beginline,attr"`
 		Priority  int    `xml:"priority,attr"`
@@ -31,7 +31,9 @@ func convertPMD(content []byte) *output.Result {
 	}
 
 	var pmd Pmd
-	xml.Unmarshal(content, &pmd)
+	if err := xml.Unmarshal(content, &pmd); err != nil {
+		return nil, err
+	}
 
 	result := output.Result{Tool: "PMD", ToolURI: "https://pmd.github.io/"}
 	for _, file := range pmd.Files {
@@ -40,7 +42,7 @@ func convertPMD(content []byte) *output.Result {
 			f.AddError(violation.Rule, severityPMD(violation.Priority), strings.TrimSpace(violation.Message), violation.Beginline)
 		}
 	}
-	return &result
+	return &result, nil
 }
 
 func severityPMD(priority int) string {

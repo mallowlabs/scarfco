@@ -11,7 +11,7 @@ import (
 )
 
 // Converter is a function that converts from a byte slice to a Result.
-type Converter func([]byte) *output.Result
+type Converter func([]byte) (*output.Result, error)
 
 var converters = make(map[string]Converter)
 
@@ -30,7 +30,7 @@ func Read(filename string) ([]byte, error) {
 		if err != nil {
 			return nil, err
 		}
-		defer f.Close()
+		defer func() { _ = f.Close() }()
 		r = f
 	}
 	bytes, err := io.ReadAll(r)
@@ -52,7 +52,7 @@ func Convert(content []byte) (*output.Result, error) {
 		return nil, errors.New("unknown format: " + format)
 	}
 
-	return converter(content), nil
+	return converter(content)
 }
 
 func selectFormat(content []byte) (string, error) {

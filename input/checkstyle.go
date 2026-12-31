@@ -11,7 +11,7 @@ func init() {
 	RegisterConverter("checkstyle", convertCheckstyle)
 }
 
-func convertCheckstyle(content []byte) *output.Result {
+func convertCheckstyle(content []byte) (*output.Result, error) {
 	type Error struct {
 		Line     int    `xml:"line,attr"`
 		Severity string `xml:"severity,attr"`
@@ -29,7 +29,9 @@ func convertCheckstyle(content []byte) *output.Result {
 	}
 
 	var checkstyle Checkstyle
-	xml.Unmarshal(content, &checkstyle)
+	if err := xml.Unmarshal(content, &checkstyle); err != nil {
+		return nil, err
+	}
 
 	result := output.Result{Tool: "Checkstyle", ToolURI: "https://checkstyle.sourceforge.io/"}
 	for _, file := range checkstyle.Files {
@@ -38,5 +40,5 @@ func convertCheckstyle(content []byte) *output.Result {
 			f.AddError(err.Source, strings.ToLower(err.Severity), err.Message, err.Line)
 		}
 	}
-	return &result
+	return &result, nil
 }

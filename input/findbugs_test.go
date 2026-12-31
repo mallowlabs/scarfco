@@ -14,7 +14,10 @@ func TestConvertFindBugs_Basic(t *testing.T) {
   <Project/>
 </BugCollection>`)
 
-	r := convertFindBugs(xml)
+	r, err := convertFindBugs(xml)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
 
 	if len(r.Files) != 1 {
 		t.Fatalf("expected 1 file, got %d", len(r.Files))
@@ -45,7 +48,10 @@ func TestConvertFindBugs_SrcDir(t *testing.T) {
   </Project>
 </BugCollection>`)
 
-	r := convertFindBugs(xml)
+	r, err := convertFindBugs(xml)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
 
 	if len(r.Files) != 1 {
 		t.Fatalf("expected 1 file, got %d", len(r.Files))
@@ -64,7 +70,10 @@ func TestConvertFindBugs_InnerClass(t *testing.T) {
   <Project/>
 </BugCollection>`)
 
-	r := convertFindBugs(xml)
+	r, err := convertFindBugs(xml)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
 
 	if !strings.HasSuffix(r.Files[0].Name, "example/App.java") {
 		t.Errorf("inner class suffix should be stripped, got: %s", r.Files[0].Name)
@@ -108,7 +117,10 @@ func TestConvertFindBugs_NativeFormat(t *testing.T) {
   </BugInstance>
 </BugCollection>`)
 
-	r := convertFindBugs(xml)
+	r, err := convertFindBugs(xml)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
 
 	if len(r.Files) != 1 {
 		t.Fatalf("expected 1 file, got %d", len(r.Files))
