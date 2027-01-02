@@ -72,7 +72,7 @@ func TestToSARIF_JSONValid(t *testing.T) {
 
 	got := toSARIF(r)
 
-	var v interface{}
+	var v any
 	if err := json.Unmarshal([]byte(got), &v); err != nil {
 		t.Errorf("invalid JSON: %v\n%s", err, got)
 	}
@@ -82,7 +82,7 @@ func TestToSARIF_EmptyResult(t *testing.T) {
 	r := &Result{}
 	got := toSARIF(r)
 
-	var v interface{}
+	var v any
 	if err := json.Unmarshal([]byte(got), &v); err != nil {
 		t.Errorf("invalid JSON for empty result: %v\n%s", err, got)
 	}
